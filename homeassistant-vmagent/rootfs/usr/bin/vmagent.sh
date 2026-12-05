@@ -4,7 +4,14 @@
 main() {
   local args
   local url
+  local token
   bashio::log.trace "${FUNCNAME[0]}"
+
+  export SUPERVISOR_TOKEN
+  export TOKEN=${token}
+
+  bashio::log.info "Generating config"
+  envsubst < /etc/scraper.yml.tml > /etc/scraper.yml
 
   url=$(bashio::config 'url')
   bashio::log.info "Pushing metrics to ${url}"
@@ -27,7 +34,5 @@ main() {
 if bashio::config.has_value 'log_level'; then
   bashio::log.level "$(bashio::config 'log_level')"
 fi
-
-envsubst < /etc/scraper.yml.tml > /etc/scraper.yml
 
 main "$@"
