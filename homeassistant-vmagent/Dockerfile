@@ -26,7 +26,5 @@ LABEL \
   org.opencontainers.image.source="https://github.com/${BUILD_REPOSITORY}" \
   org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/README.md"
 
-RUN apk add --no-cache envsubst
-
 COPY rootfs /
 COPY --from=vma /vmagent-prod /usr/bin/vmagent-prod

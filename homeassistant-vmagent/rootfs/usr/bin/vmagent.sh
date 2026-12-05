@@ -6,16 +6,9 @@ main() {
   local url
   bashio::log.trace "${FUNCNAME[0]}"
 
-  export SUPERVISOR_TOKEN
-  # shellcheck disable=SC2155
-  export TOKEN=$(bashio::config 'token')
-
-  bashio::log.info "Generating config"
-  envsubst < /etc/scraper.yml.tmpl > /etc/scraper.yml
-
   url=$(bashio::config 'url')
   bashio::log.info "Pushing metrics to ${url}"
-  args="-httpListenAddr=127.0.0.1:7777 -promscrape.config=/etc/scraper.yml -remoteWrite.url=${url}"
+  args="-httpListenAddr=0.0.0.0:7777 -promscrape.config=/etc/scraper.yml -remoteWrite.url=${url}"
 
   if bashio::config.has_value 'username'; then
     bashio::log.info "Logging in as $(bashio::config 'username')"

@@ -1,6 +1,6 @@
 name: "vmagent"
 description: "Victoria Metrics vmagent"
-version: "1.0.8"
+version: "1.0.9"
 slug: "victoriametrics_vmagent"
 url: "https://github.com/deadda7a/homeassistant-vmagent"
 init: false
@@ -23,5 +23,4 @@ schema:
   url: url
   username: "str?"
   password: "password?"
-  token: password
   log_level: list(trace|debug|info|notice|warning|error|fatal)
