@@ -11,7 +11,7 @@ main() {
   export TOKEN=$(bashio::config 'token')
 
   bashio::log.info "Generating config"
-  envsubst < /etc/scraper.yml.tml > /etc/scraper.yml
+  envsubst < /etc/scraper.yml.tmpl > /etc/scraper.yml
 
   url=$(bashio::config 'url')
   bashio::log.info "Pushing metrics to ${url}"
