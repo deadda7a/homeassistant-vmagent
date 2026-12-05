@@ -1,5 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.0
-FROM ${BUILD_FROM}
+FROM ghcr.io/hassio-addons/base:21.1.0
 
 ARG BUILD_ARCH
 ARG BUILD_DATE
@@ -11,10 +10,7 @@ ARG BUILD_VERSION
 ARG VMAGENT_VERSION=v1.157.0
 
 LABEL \
-  io.hass.name="${BUILD_NAME}" \
-  io.hass.description="${BUILD_DESCRIPTION}" \
   io.hass.arch="${BUILD_ARCH}" \
-  io.hass.type="app" \
   io.hass.version=${BUILD_VERSION} \
   maintainer="Sebastian Elisa Pfeifer <sebastian+docker@sebastian-elisa-pfeifer.eu>" \
   org.opencontainers.image.authors="Sebastian Elisa Pfeifer <sebastian+docker@sebastian-elisa-pfeifer.eu>" \
