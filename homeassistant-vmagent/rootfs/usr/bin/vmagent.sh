@@ -20,7 +20,8 @@ main() {
     args="${args} -remoteWrite.basicAuth.password=$(bashio::config 'password')"
   fi
 
-  /usr/bin/vmagent-prod "${args}"
+  # shellcheck disable=SC2086
+  /usr/bin/vmagent-prod ${args}
 
 }
 
