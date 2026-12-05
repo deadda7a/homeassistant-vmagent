@@ -1,0 +1,25 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+main() {
+  bashio::log.trace "${FUNCNAME[0]}"
+
+  url=$(bashio::config 'url')
+  bashio::log.info "Pushing metrics to ${url}"
+  args="-httpListenAddr=127.0.0.1:7777 -promscrape.config=/homeassistant/prom.yml -remoteWrite.url=${url}"
+
+  if bashio::config.has_value 'username'; then
+    bashio::log.info "Logging in as $(bashio::config 'username')"
+    args="${args} -remoteWrite.basicAuth.username=$(bashio::config 'username')"
+  fi
+
+  if bashio::config.has_value 'password'; then
+    bashio::log.info "Password is supplied."
+    args="${args} -remoteWrite.basicAuth.password=$(bashio::config 'password')"
+  fi
+
+
+  /usr/bin/vmagent-prod "${args}"
+
+}
+
+main "$@"
