@@ -8,7 +8,7 @@ main() {
 
   url=$(bashio::config 'url')
   bashio::log.info "Pushing metrics to ${url}"
-  args="-httpListenAddr=0.0.0.0:7777 -promscrape.config=/etc/scraper.yml -remoteWrite.url=${url}"
+  args="-httpListenAddr=0.0.0.0:7777 -remoteWrite.url=${url}"
 
   if bashio::config.has_value 'username'; then
     bashio::log.info "Logging in as $(bashio::config 'username')"
