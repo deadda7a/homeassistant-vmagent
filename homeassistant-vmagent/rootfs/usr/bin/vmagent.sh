@@ -4,11 +4,11 @@
 main() {
   local args
   local url
-  local token
   bashio::log.trace "${FUNCNAME[0]}"
 
   export SUPERVISOR_TOKEN
-  export TOKEN=${token}
+  # shellcheck disable=SC2155
+  export TOKEN=$(bashio::config 'token')
 
   bashio::log.info "Generating config"
   envsubst < /etc/scraper.yml.tml > /etc/scraper.yml
