@@ -1,4 +1,3 @@
-# https://contributors.home-assistant.io/apps/guides/repository/#create-the-repository
-name: Example Home Assistant app repository
-url: 'https://github.com/home-assistant/apps-example'
-maintainer: Awesome Maintainer <awesome@example.com>
+name: Home Assistant vmagent
+url: 'https://github.com/deadda7a/homeassistant-vmagent'
+maintainer: Sebastian Elisa Pfeifer <sebastian+github@sebastian-elisa-pfeifer.eu>

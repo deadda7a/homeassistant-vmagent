@@ -10,8 +10,8 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "tempio in the example app",
-      "managerFilePatterns": ["/^example/Dockerfile$/"],
+      "description": "home assistant vmagent",
+      "managerFilePatterns": ["/^homeassistant-vmagent/Dockerfile$/"],
       "matchStrings": ["ARG TEMPIO_VERSION=(?<currentValue>\\S+)"],
       "depNameTemplate": "home-assistant/tempio",
       "datasourceTemplate": "github-releases",
@@ -40,10 +40,10 @@
       "pinDigests": false
     },
     {
-      "description": "Updates to the example app need a version bump and a changelog entry, which Renovate can't write",
-      "matchFileNames": ["example/**"],
+      "description": "Updates to the app need a version bump and a changelog entry, which Renovate can't write",
+      "matchFileNames": ["homeassistant-vmagent/**"],
       "prBodyNotes": [
-        "Before merging, bump `version` in `example/config.yaml` and add a matching entry to `example/CHANGELOG.md`."
+        "Before merging, bump `version` in `homeassistant-vmagent/config.yaml` and add a matching entry to `homeassistant-vmagent/CHANGELOG.md`."
       ]
     }
   ]
