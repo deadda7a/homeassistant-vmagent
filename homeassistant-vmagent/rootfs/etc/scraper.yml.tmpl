@@ -5,7 +5,7 @@ scrape_configs:
   metrics_path: /api/prometheus
   bearer_token: ${TOKEN}
   headers:
-    "X-Supervisor-Token: ${SUPERVISOR_TOKEN}"
+    - "X-Supervisor-Token: ${SUPERVISOR_TOKEN}"
   scheme: http
   static_configs:
     - targets:

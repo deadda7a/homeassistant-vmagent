@@ -1,6 +1,6 @@
 name: "vmagent"
 description: "Victoria Metrics vmagent"
-version: "1.0.7"
+version: "1.0.8"
 slug: "victoriametrics_vmagent"
 url: "https://github.com/deadda7a/homeassistant-vmagent"
 init: false
