@@ -1,0 +1,13 @@
+---
+scrape_configs:
+- job_name: hass
+  scrape_interval: 10s
+  metrics_path: /api/prometheus
+  bearer_token: ${TOKEN}
+  http_headers:
+    X-Supervisor-Token:
+      values: [ '${SUPERVISOR_TOKEN}' ]
+  scheme: http
+  static_configs:
+    - targets:
+        - supervisor:80

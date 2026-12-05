@@ -8,7 +8,7 @@ main() {
 
   url=$(bashio::config 'url')
   bashio::log.info "Pushing metrics to ${url}"
-  args="-httpListenAddr=127.0.0.1:7777 -promscrape.config=/homeassistant/prom.yml -remoteWrite.url=${url}"
+  args="-httpListenAddr=127.0.0.1:7777 -promscrape.config=/etc/scraper.yml -remoteWrite.url=${url}"
 
   if bashio::config.has_value 'username'; then
     bashio::log.info "Logging in as $(bashio::config 'username')"
@@ -22,11 +22,12 @@ main() {
 
   # shellcheck disable=SC2086
   /usr/bin/vmagent-prod ${args}
-
 }
 
 if bashio::config.has_value 'log_level'; then
   bashio::log.level "$(bashio::config 'log_level')"
 fi
+
+envsubst < /etc/scraper.yml.tml > /etc/scraper.yml
 
 main "$@"
