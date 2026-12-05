@@ -1,14 +1,8 @@
 name: Build app
 
 on:
-  workflow_call:
-    inputs:
-      app:
-        required: true
-        type: string
-      publish:
-        required: true
-        type: boolean
+  release:
+    types: [published]
 
 env:
   ARCHITECTURES: '["amd64", "aarch64"]'
