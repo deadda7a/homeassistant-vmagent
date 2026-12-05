@@ -3,4 +3,4 @@
 
 bashio::log.info "Starting vmagent..."
 
-exec /usr/bin/example2.sh
+exec /usr/bin/vmagent.sh

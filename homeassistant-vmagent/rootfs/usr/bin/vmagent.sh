@@ -1,6 +1,9 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
+
 main() {
+  local args
+  local url
   bashio::log.trace "${FUNCNAME[0]}"
 
   url=$(bashio::config 'url')
@@ -20,5 +23,9 @@ main() {
   /usr/bin/vmagent-prod "${args}"
 
 }
+
+if bashio::config.has_value 'log_level'; then
+  bashio::log.level "$(bashio::config 'log_level')"
+fi
 
 main "$@"

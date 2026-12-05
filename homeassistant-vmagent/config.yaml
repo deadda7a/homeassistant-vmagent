@@ -17,7 +17,9 @@ options:
   url: "https://victoria.example.edu/api/v1/write"
   username: "user"
   password: "pass"
+  log_level: info
 schema:
   url: url
   username: "str?"
   password: "password?"
+  log_level: list(trace|debug|info|notice|warning|error|fatal)

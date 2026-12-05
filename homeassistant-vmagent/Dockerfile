@@ -1,3 +1,6 @@
+ARG VMAGENT_VERSION=v1.157.0
+FROM victoriametrics/vmagent:${VMAGENT_VERSION} AS vma
+
 FROM ghcr.io/hassio-addons/base:21.1.0
 
 ARG BUILD_ARCH
@@ -7,7 +10,7 @@ ARG BUILD_NAME
 ARG BUILD_REF
 ARG BUILD_REPOSITORY
 ARG BUILD_VERSION
-ARG VMAGENT_VERSION=v1.157.0
+ARG VMAGENT_VERSION
 
 LABEL \
   io.hass.arch="${BUILD_ARCH}" \
@@ -24,4 +27,4 @@ LABEL \
   org.opencontainers.image.documentation="https://github.com/${BUILD_REPOSITORY}/blob/main/README.md"
 
 COPY rootfs /
-COPY --from=victoriametrics/vmagent:${VMAGENT_VERSION} /vmagent-prod /usr/bin/vmagent-prod
+COPY --from=vma /vmagent-prod /usr/bin/vmagent-prod
